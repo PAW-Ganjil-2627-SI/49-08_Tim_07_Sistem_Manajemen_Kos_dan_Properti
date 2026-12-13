@@ -37,3 +37,6 @@ Route::get('/api/housekeeper', function () {
         )->get()
     );
 });
+Route::get('/api/kamar', function () {
+    return \App\Models\Kamar::all();
+});
