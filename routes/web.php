@@ -25,3 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('housekeeper', HousekeeperController::class);
     Route::resource('inventaris', InventarisController::class);
 });
+
+Route::get('/api/penghuni', function () {
+    return \App\Models\Penghuni::all();
+});
