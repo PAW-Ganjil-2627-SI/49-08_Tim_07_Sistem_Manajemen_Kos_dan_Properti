@@ -25,3 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('housekeeper', HousekeeperController::class);
     Route::resource('inventaris', InventarisController::class);
 });
+
+Route::get('/api/kamar', function () {
+    return \App\Models\Kamar::all();
+});
