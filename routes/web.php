@@ -25,3 +25,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('housekeeper', HousekeeperController::class);
     Route::resource('inventaris', InventarisController::class);
 });
+Route::get('/api/inventaris', function () {
+    return \App\Models\Inventaris::all();
+});
