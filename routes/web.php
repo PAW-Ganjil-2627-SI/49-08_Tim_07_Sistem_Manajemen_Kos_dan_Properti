@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\Housekeeper;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KamarController;
@@ -24,4 +25,15 @@ Route::middleware('auth')->group(function () {
     Route::resource('penghuni', PenghuniController::class);
     Route::resource('housekeeper', HousekeeperController::class);
     Route::resource('inventaris', InventarisController::class);
+});
+
+Route::get('/api/housekeeper', function () {
+    return response()->json(
+        Housekeeper::select(
+            'id_housekeeper',
+            'nama_staff',
+            'tugas_kebersihan',
+            'area_penanganan'
+        )->get()
+    );
 });
